@@ -1,0 +1,36 @@
+experiment_name: cqadupstack_programmers
+seed: 42
+deterministic: true
+artifacts_dir: artifacts
+
+data:
+  source: cqadupstack
+  hf_dataset: mteb/cqadupstack-retrieval
+  domain: programmers
+  processed_dir: data/processed
+  max_corpus: null          # null = use full corpus
+  max_queries: null         # null = use all queries
+
+training:
+  output_dir: artifacts/checkpoints
+  max_length: 64
+  embedding_dim: 128
+  batch_size: 64
+  epochs: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  temperature: 0.07
+  graph_weight: 0.2
+  negative_mode: hard_bm25
+  num_workers: 0
+
+eval:
+  top_k: 50
+  eval_batch_size: 256
+  bootstrap_samples: 1000
+  sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  systems:
+    - bm25_baseline
+    - sbert_baseline
+    - dual_encoder_graph
+    - ablation_contrastive_only

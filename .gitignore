@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/
+data/processed/
+.tmp/
+*.log
+*.egg-info/
+dist/
+build/
+.cache/
